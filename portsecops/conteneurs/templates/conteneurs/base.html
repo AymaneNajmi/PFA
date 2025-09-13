@@ -1,0 +1,79 @@
+<!doctype html>
+{% load static %}
+{% load user_extras %}
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% block title %}Port SecOps{% endblock %}</title>
+	<link rel="stylesheet" href="{% static 'conteneurs/styles.css' %}">
+	</head>
+
+	<body>
+		<header class="site-header">
+			<div class="container nav-row">
+				<div class="brand"><a href="{% url 'conteneurs:home' %}">Port SecOps</a></div>
+	<button class="nav-toggle" aria-label="Menu" id="navToggle">☰</button>
+
+	<nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+		  <a href="{% url 'conteneurs:home' %}">Accueil</a>
+		  <a href="{% url 'conteneurs:list' %}">Conteneurs</a>
+
+					{% if request.user.is_authenticated %}
+						{% if has_actor and request.user.actor.is_admin %}
+							<a href="{% url 'admin:index' %}">Gérer employeurs</a>
+							<a href="{% url 'admin:index' %}">Voir logs</a>
+						{% elif has_actor and request.user.actor.is_employer %}
+							<a href="{% url 'conteneurs:create' %}">Ajouter</a>
+							<a href="{% url 'conteneurs:list' %}">Mes conteneurs</a>
+						{% endif %}
+
+						<a href="{% url 'logout' %}">Se déconnecter</a>
+						<span class="nav-user">Bonjour, {{ request.user.username }}</span>
+					{% else %}
+						<a href="{% url 'login' %}">Se connecter</a>
+						<a href="{% url 'signup' %}">S'inscrire</a>
+					{% endif %}
+				</nav>
+			</div>
+		</header>
+		{% block hero %}
+		<section class="hero">
+			<div class="hero-bg"></div>
+	<div class="hero-overlay"></div>
+
+	<div class="container hero-inner">
+				<div class="hero-copy">
+					<h1>Gestion sécurisée des conteneurs</h1>
+					<p>Surveillez et protégez vos actifs portuaires avec une interface moderne et sécurité intégrée.</p>
+					<div class="actions">
+						<a class="btn" href="{% url 'conteneurs:list' %}">Voir la liste</a>
+						<a class="btn-outline" href="{% url 'signup' %}">S'inscrire</a>
+					</div>
+				</div>
+
+				<div class="hero-phone">
+					<img src="{% static 'conteneurs/phone-mock.png' %}" alt="phone mock">
+				</div>
+			</div>
+		</section>
+		{% endblock %}
+		<main class="container main-content" role="main">
+			{% if messages %}
+				<div class="messages" aria-live="polite">
+					{% for m in messages %}
+						<div class="message message-{{ m.tags }}">{{ m }}</div>
+					{% endfor %}
+				</div>
+			{% endif %}
+
+			{% block content %}{% endblock %}
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">© Port SecOps — Prototype</div>
+		</footer>
+		<script src="{% static 'conteneurs/app.js' %}"></script>
+	</body>
+</html>
+<!doctype html> <html lang="fr"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>{% block title %}Port SecOps{% endblock %}</title> <link rel="stylesheet" href="/static/conteneurs/styles.css"> </head> <body> <header class="site-header"> <div class="container nav-row"> <div class="brand">Port SecOps</div> <button class="nav-toggle" aria-label="Menu">☰</button> <nav class="main-nav"> <a href="/">Accueil</a> <a href="/conteneurs/">Conteneurs</a> {% if request.user.is_authenticated %} {% if request.user.actor.is_admin %} <a href="/admin/">Gérer employeurs</a> <a href="/admin/">Voir logs</a> {% elif request.user.actor.is_employer %} <a href="/conteneurs/new/">Ajouter</a> <a href="/conteneurs/">Mes conteneurs</a> {% endif %} <a href="/logout/">Se déconnecter</a> <a href="/">Bonjour, {{ request.user.username }}</a> {% else %} <a href="/login/">Se connecter</a> <a href="/signup/">S'inscrire</a> {% endif %} </nav> </div> </header> {% block hero %} <section class="hero"> <div class="hero-bg"></div> <div class="hero-overlay"></div> <div class="container hero-inner"> <div class="hero-copy"> <h1>Gestion sécurisée des conteneurs</h1> <p>Surveillez et protégez vos actifs portuaires avec une interface moderne et sécurité intégrée.</p> <div class="actions"><a class="btn" href="/conteneurs/">Voir la liste</a><a class="btn-outline" href="/signup/">S'inscrire</a></div> </div> <div class="hero-phone"> <img src="/static/conteneurs/phone-mock.png" alt="phone mock"> </div> </div> </section> {% endblock %} <main class="container"> {% block content %}{% endblock %} </main> <footer class="site-footer"> <div class="container">© Port SecOps — Prototype</div> </footer> <script src="/static/conteneurs/app.js"></script> </body> </html>

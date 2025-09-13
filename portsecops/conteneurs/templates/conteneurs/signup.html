@@ -1,0 +1,58 @@
+{% extends 'conteneurs/base.html' %}
+
+{% block title %}Inscription — Port SecOps{% endblock %}
+
+{% block content %}
+<main class="container auth-card">
+	<section>
+		<h1>Créer un compte</h1>
+
+		<form method="post" class="auth-form" novalidate>
+			{% csrf_token %}
+			{{ form.non_field_errors }}
+
+			<div class="field">
+				<label for="{{ form.username.id_for_label }}">Nom d'utilisateur</label>
+				{{ form.username }}
+				{{ form.username.errors }}
+			</div>
+
+			<div class="field">
+				<label for="{{ form.email.id_for_label }}">Email</label>
+				{{ form.email }}
+				{{ form.email.errors }}
+			</div>
+
+			<div class="field">
+				<label for="{{ form.password1.id_for_label }}">Mot de passe</label>
+				{{ form.password1 }}
+				{{ form.password1.errors }}
+			</div>
+
+			<div class="field">
+				<label for="{{ form.password2.id_for_label }}">Confirmer</label>
+				{{ form.password2 }}
+				{{ form.password2.errors }}
+			</div>
+
+			<div class="field">
+				<label for="{{ form.role.id_for_label }}">Rôle</label>
+				{{ form.role }}
+				{{ form.role.errors }}
+			</div>
+
+			<div class="field">
+				<label for="{{ form.employer_number.id_for_label }}">Numéro employeur (optionnel)</label>
+				{{ form.employer_number }}
+				{{ form.employer_number.errors }}
+			</div>
+
+			<div class="actions">
+				<button class="btn" type="submit">S'inscrire</button>
+			</div>
+		</form>
+
+		<p class="small">Tu as déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+	</section>
+</main>
+{% endblock %}

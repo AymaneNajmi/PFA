@@ -1,0 +1,1 @@
+{% extends 'conteneurs/base.html' %} {% block title %}Formulaire conteneur{% endblock %} {% block content %} <h1>Formulaire conteneur</h1> <form method="post"> {% csrf_token %} {{ form.as_p }} <button class="btn" type="submit">Enregistrer</button> </form> {% endblock %}

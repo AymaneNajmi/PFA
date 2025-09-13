@@ -1,0 +1,18 @@
+{% extends 'conteneurs/base.html' %}
+
+{% block title %}Supprimer — {{ object.numero_conteneur }}{% endblock %}
+
+{% block content %}
+	<section class="confirm-delete container">
+		<h1>Supprimer {{ object.numero_conteneur }} ?</h1>
+		<p>Cette action est irréversible. Êtes-vous sûr(e) ?</p>
+
+		<form method="post">
+			{% csrf_token %}
+			<div class="actions">
+				<button class="btn danger" type="submit">Confirmer la suppression</button>
+				<a class="btn-outline" href="{% url 'conteneurs:detail' object.pk %}">Annuler</a>
+			</div>
+		</form>
+	</section>
+{% endblock %}

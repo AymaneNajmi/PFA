@@ -1,0 +1,39 @@
+{% extends 'conteneurs/base.html' %}
+
+{% block title %}Accueil — Port SecOps{% endblock %}
+
+{% block hero %}
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1>Surveillez vos conteneurs, protégez vos opérations</h1>
+      <p>Plateforme de démonstration DevSecOps — intégration SAST/DAST et pratiques sécurisées.</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'conteneurs:list' %}">Voir la liste</a>
+      </div>
+    </div>
+    <div class="hero-phone">
+      <img src="{% static 'conteneurs/phone-mock.png' %}" alt="phone mock">
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="info-cards">
+  <article class="card">
+    <h3>Sécurité intégrée</h3>
+    <p>Shift-left : SAST et tests automatisés dès la CI. Démonstration d'injection SQL et correctifs.</p>
+  </article>
+  <article class="card">
+    <h3>API REST</h3>
+    <p>Endpoints CRUD pour les conteneurs, sérialisation avec DRF et bonnes pratiques.</p>
+  </article>
+  <article class="card">
+    <h3>Déploiement</h3>
+    <p>Conteneurisation Docker et déploiement possible sur Kubernetes (Helm / ArgoCD).</p>
+  </article>
+</section>
+{% endblock %}

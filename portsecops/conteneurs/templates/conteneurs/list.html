@@ -1,0 +1,25 @@
+{% extends 'conteneurs/base.html' %}
+{% block title %}Liste des conteneurs{% endblock %}
+{% block content %}
+	<div class="list-header">
+	<h1>Conteneurs</h1>
+	{% if request.user.is_authenticated and has_actor and request.user.actor.is_employer %}
+	<a class="btn" href="{% url 'conteneurs:create' %}">Nouveau conteneur</a>
+	{% endif %}
+	</div>
+	{% if conteneurs %}
+	<ul class="conteneur-list">
+	{% for c in conteneurs %}
+	<li class="conteneur-item">
+		  <a href="{% url 'conteneurs:detail' c.pk %}">
+			<strong>{{ c.numero_conteneur }}</strong>
+			<span class="muted">— {{ c.nom_entreprise }}</span>
+		  </a>
+	</li>
+	{% endfor %}
+	</ul>
+	{% else %}
+	<p>Aucun conteneur trouvé.</p>
+	{% endif %}
+{% endblock %}
+{% extends 'conteneurs/base.html' %} {% block title %}Liste des conteneurs{% endblock %} {% block content %} <h1>Conteneurs</h1> {% if request.user.is_authenticated and request.user.actor.is_employer %} <a class="btn" href="/conteneurs/new/">Nouveau conteneur</a> {% endif %} <ul> {% for c in conteneurs %} <li><a href="/conteneurs/{{ c.pk }}/">{{ c.numero_conteneur }} — {{ c.nom_entreprise }}</a></li> {% empty %} <li>Aucun conteneur</li> {% endfor %} </ul> {% endblock %} (home.html) {% extends 'conteneurs/base.html' %} {% block title %}Accueil — Port SecOps{% endblock %} {% block hero %} <section class="hero-hero"> <div class="hero-bg"></div> <div class="container hero-inner"> <div class="hero-copy"> <h1>CLIENTS IN YOUR BUSINESS</h1> <p>Your clients on the internet. Learn how to receive them.</p> <div class="actions"><a class="btn" href="/conteneurs/">I want clients</a></div> </div> <div class="hero-phone"> <!-- decorative image placeholder --> <img src="/static/conteneurs/phone-mock.png" alt="phone mock" /> </div> </div> </section> {% endblock %} {% block content %} <section class="info-cards"> <article class="card"> <h3>Sécurité</h3> <p>Les entrées sont validées et nettoyées côté serveur. Un middleware ajoute des protections heuristiques contre les contenus suspects.</p> </article> <article class="card"> <h3>API</h3> <p>API REST protégée par DRF. Utilise serializers pour valider et sérialiser les données.</p> </article> </section> {% endblock %}
